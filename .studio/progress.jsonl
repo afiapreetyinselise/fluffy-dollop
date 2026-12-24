@@ -1,1 +1,5 @@
 {"type":"step_started","step":"T02"}
+{"type":"feature_started","feature":"MV-02"}
+{"type":"check_verified","check":"MV-02 AC1","by":"ran","how":"studio-check / printed PASS see \"The Third Man\", \"1949\", \"A chase through a wet city\", \"5.0\", \"3.5\", count \".mp-film\" = 7 and count \".mp-star\" = 35; each film shows title, year, stars and verdict"}
+{"type":"check_verified","check":"MV-02 AC2","by":"ran","how":"with 14 films in the content, studio-check / printed PASS count \".mp-film\" = 12, PASS no-see \"Extra Film 6\" and PASS see \"Extra Film 5\": the first 12 in owner order are listed; restored the starter list after"}
+{"type":"step_done","step":"T02"}

@@ -1,7 +1,9 @@
 import { HeaderPart, type ThemeChoice } from "../../app/layout/HeaderPart";
 import { FooterPart } from "../../app/layout/FooterPart";
-import { hero } from "../../content/films";
+import { hero, watchedFilms } from "../../content/films";
+import { WatchedFilmsSection } from "../watched-films/WatchedFilmsSection";
 import "./MoviePageScreen.css";
+import "../watched-films/WatchedFilms.css";
 
 export type MoviePageScreenProps = {
   onNavigate?: (path: string) => void;
@@ -32,6 +34,8 @@ export function MoviePageScreen({ onNavigate, theme, onThemeChange }: MoviePageS
             </div>
           </div>
         </section>
+
+        <WatchedFilmsSection films={watchedFilms} />
 
         <FooterPart onNavigate={onNavigate} />
       </main>

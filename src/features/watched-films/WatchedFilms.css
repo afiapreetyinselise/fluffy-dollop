@@ -1,0 +1,24 @@
+:where(.studio-screen-movie-page) .mp-film-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4px * var(--space-scale, 1));
+  white-space: nowrap;
+  padding-top: calc(4px * var(--space-scale, 1));
+}
+:where(.studio-screen-movie-page) .mp-star {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  color: hsl(var(--primary-text));
+}
+:where(.studio-screen-movie-page) .mp-star-empty {
+  color: hsl(var(--border));
+}
+:where(.studio-screen-movie-page) .mp-star-half .mp-star-base {
+  color: hsl(var(--border));
+}
+@media (max-width: 640px) {
+  :where(.studio-screen-movie-page) .mp-film-stars {
+    grid-column: 2;
+  }
+}
