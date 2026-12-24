@@ -1,7 +1,7 @@
 # Plan
 
-- [x] Page frame: masthead, top bar, headline
-- [x] Watched films list with ratings
-- [x] Want to watch list with reasons
-- [x] About section and suggestion form
-- [x] Check and build app
+- [x] Page frame: top bar, headline, footer
+- [ ] Watched films list with ratings
+- [ ] Want to watch list with reasons
+- [ ] About section and suggestion form
+- [ ] Check and build app

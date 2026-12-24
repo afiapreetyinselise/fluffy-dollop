@@ -54,16 +54,17 @@ function ThemeSwitch({ theme, onThemeChange, className }: { theme: ThemeChoice; 
 
 function jumpTo(event: MouseEvent, id: string) {
   event.preventDefault();
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.history.replaceState(null, "", window.location.pathname + `#${id}`);
   const details = event.currentTarget.closest("details");
   if (details) details.open = false;
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", window.location.pathname + `#${id}`);
+  }
 }
 
 export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: HeaderPartProps) {
-  const [active, setActive] = useState<string>(sectionLinks[0].id);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
     const update = () => {
@@ -72,8 +73,7 @@ export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: Heade
       for (const link of sectionLinks) {
         const el = document.getElementById(link.id);
         if (!el) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top <= line) current = link.id;
+        if (el.getBoundingClientRect().top <= line) current = link.id;
       }
       setActive(current);
     };
@@ -86,10 +86,10 @@ export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: Heade
     };
   }, []);
 
-  const goTo = (path: string) => (event: MouseEvent) => {
+  const goHome = (event: MouseEvent) => {
     if (!onNavigate) return;
     event.preventDefault();
-    onNavigate(path);
+    onNavigate("/");
   };
 
   const renderLinks = () =>
@@ -98,6 +98,7 @@ export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: Heade
         key={link.id}
         href={`#${link.id}`}
         className={active === link.id ? "mv-current" : undefined}
+        aria-current={active === link.id ? "true" : undefined}
         onClick={(event) => jumpTo(event, link.id)}
       >
         {link.label}
@@ -109,7 +110,7 @@ export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: Heade
       <header className="mv-header">
         <div className="ds-bar mv-bar">
           <div className="mv-masthead">
-            <a href="/" className="mv-name" data-goto="movie-page" onClick={goTo("/")}>The movie page</a>
+            <a href="/" className="mv-name" data-goto="movie-page" onClick={goHome}>The movie page</a>
             {" "}
             <span className="mv-rule" aria-hidden="true" />
           </div>

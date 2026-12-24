@@ -45,5 +45,5 @@ export function App() {
     }
   }, []);
 
-  return <MoviePageScreen situation="normal" onNavigate={onNavigate} onThemeChange={onThemeChange} />;
+  return <MoviePageScreen onNavigate={onNavigate} theme={theme} onThemeChange={onThemeChange} />;
 }

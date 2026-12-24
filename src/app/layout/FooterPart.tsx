@@ -4,9 +4,10 @@ import "./FooterPart.css";
 
 export function FooterPart({ onNavigate }: { onNavigate?: (path: string) => void }) {
   const goToContact = (event: MouseEvent) => {
-    if (!onNavigate) return;
     event.preventDefault();
-    onNavigate("contact");
+    const target = document.getElementById("contact");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    onNavigate?.("contact");
   };
   return (
     <div className="studio-part-footer" data-part-root="footer" style={{ display: "contents" }}>
