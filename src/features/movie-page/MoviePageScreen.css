@@ -1,0 +1,79 @@
+/* Ported by Studio from the agreed design .studio/designs/screens/movie-page.html: its own CSS, as drawn, applied only inside
+   this screen. Change nothing here; the build flattens the wrapper for every browser. */
+:where(.studio-screen-movie-page) {
+  /* Margin: centred masthead, 12-column text, hanging rubric labels, ruled columns. */
+  .mp-header { background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
+  .mp-mast { display: grid; gap: calc(12px * var(--space-scale, 1)); padding-top: calc(40px * var(--space-scale, 1)); padding-bottom: calc(12px * var(--space-scale, 1)); text-align: center; justify-items: center; }
+  .mp-mast-name { font-family: var(--font-heading); font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; color: hsl(var(--foreground)); text-decoration: none; }
+  .mp-mast-sub { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+  .mp-mast-links { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(24px * var(--space-scale, 1)); padding-top: calc(12px * var(--space-scale, 1)); }
+  .mp-mast-links a { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--muted-foreground)); text-decoration: none; border-bottom: 1px solid transparent; padding: 12px 0 10px; min-height: 40px; display: inline-flex; align-items: center; }
+  .mp-mast-links a:hover, .mp-mast-links a:focus-visible { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--primary)); }
+  .mp-rule-double { height: calc(4px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--foreground)); border-bottom: 1px solid hsl(var(--foreground)); margin-bottom: calc(12px * var(--space-scale, 1)); }
+  .mp-mast-tools { display: flex; align-items: center; gap: calc(12px * var(--space-scale, 1)); }
+
+  .mp-sheet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: calc(24px * var(--space-scale, 1)); }
+  .mp-rubric { grid-column: 1 / span 2; }
+  .mp-body { grid-column: 4 / span 8; }
+  .mp-body-wide { grid-column: 4 / -1; }
+  .mp-rubric-label { position: sticky; top: calc(104px * var(--space-scale, 1)); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--primary-text)); font-variant-numeric: tabular-nums; }
+  .mp-rubric-label span { display: block; color: hsl(var(--muted-foreground)); margin-top: calc(4px * var(--space-scale, 1)); letter-spacing: 0.12em; }
+
+  .mp-top { padding-top: calc(56px * var(--space-scale, 1)); padding-bottom: calc(48px * var(--space-scale, 1)); }
+  .mp-kicker { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--muted-foreground)); margin-bottom: calc(16px * var(--space-scale, 1)); }
+  .mp-standfirst { font-family: var(--font-heading); font-size: clamp(30px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; color: hsl(var(--foreground)); margin: 0; text-wrap: balance; }
+  .mp-intro { font-size: 18px; line-height: 1.6; color: hsl(var(--muted-foreground)); margin: calc(24px * var(--space-scale, 1)) 0 0; max-width: 34em; }
+
+  .mp-section { border-top: 1px solid hsl(var(--border)); padding-top: calc(32px * var(--space-scale, 1)); padding-bottom: calc(56px * var(--space-scale, 1)); scroll-margin-top: calc(96px * var(--space-scale, 1)); }
+  .mp-section-title { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 calc(8px * var(--space-scale, 1)); }
+  .mp-section-note { font-size: 17px; line-height: 1.6; color: hsl(var(--muted-foreground)); max-width: 42em; margin: 0; }
+
+  /* Two columns split by a hairline, 18px serif at 1.6. */
+  .mp-columns { column-count: 2; column-gap: calc(48px * var(--space-scale, 1)); column-rule: 1px solid hsl(var(--border)); margin-top: calc(24px * var(--space-scale, 1)); }
+  .mp-columns p { font-size: 18px; line-height: 1.6; margin: 0 0 calc(16px * var(--space-scale, 1)); break-inside: avoid; }
+  .mp-columns p:last-child { margin-bottom: 0; }
+  .mp-columns p:first-child::first-letter { float: left; font-family: var(--font-heading); font-size: 4.1em; line-height: 0.82; padding-right: calc(8px * var(--space-scale, 1)); padding-top: calc(4px * var(--space-scale, 1)); color: hsl(var(--primary-text)); font-weight: 600; }
+
+  /* Film entries: hairline between entries, poster plate beside. */
+  .mp-films { margin-top: calc(24px * var(--space-scale, 1)); }
+  .mp-film { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: calc(24px * var(--space-scale, 1)); align-items: start; padding: calc(24px * var(--space-scale, 1)) 0; border-top: 1px solid hsl(var(--border)); }
+  .mp-film:first-child { border-top: 0; padding-top: calc(8px * var(--space-scale, 1)); }
+  .mp-film-no { width: 92px; height: 132px; border: 1px solid hsl(var(--border)); display: flex; align-items: center; justify-content: center; background: hsl(var(--muted)); }
+  .mp-film-no span { font-family: var(--font-heading); font-size: 26px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+  .mp-film-poster { width: 92px; height: 132px; display: block; object-fit: cover; border: 1px solid hsl(var(--border)); }
+  .mp-film-title { font-family: var(--font-heading); font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 calc(4px * var(--space-scale, 1)); font-style: italic; }
+  .mp-film-year { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+  .mp-film-verdict { font-size: 18px; line-height: 1.6; margin: calc(12px * var(--space-scale, 1)) 0 0; }
+  .mp-film-reason { font-size: 18px; line-height: 1.6; margin: calc(12px * var(--space-scale, 1)) 0 0; color: hsl(var(--foreground)); }
+  .mp-film-stars { display: inline-flex; align-items: center; gap: calc(4px * var(--space-scale, 1)); white-space: nowrap; padding-top: calc(4px * var(--space-scale, 1)); }
+  .mp-star { width: 16px; height: 16px; display: inline-block; color: hsl(var(--primary-text)); }
+  .mp-star-empty { color: hsl(var(--border)); }
+  .mp-film-score { font-size: 13px; letter-spacing: 0.08em; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; margin-left: calc(8px * var(--space-scale, 1)); }
+
+  .mp-about-name { font-family: var(--font-heading); font-style: italic; font-size: 22px; margin: calc(24px * var(--space-scale, 1)) 0 calc(16px * var(--space-scale, 1)); }
+  .mp-button-row { display: flex; align-items: center; gap: calc(24px * var(--space-scale, 1)); margin-top: calc(24px * var(--space-scale, 1)); flex-wrap: wrap; }
+
+  .mp-contact-address { font-family: var(--font-heading); font-size: clamp(21px, 2.4vw, 27px); border-bottom: 1px solid hsl(var(--primary-text)); padding-bottom: calc(4px * var(--space-scale, 1)); color: hsl(var(--foreground)); word-break: break-word; }
+  .mp-contact-row { display: flex; align-items: center; gap: calc(16px * var(--space-scale, 1)); flex-wrap: wrap; }
+  .mp-form-wrap { margin-top: calc(32px * var(--space-scale, 1)); padding-top: calc(24px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--border)); }
+  .mp-form-note { font-size: 15px; line-height: 1.6; color: hsl(var(--muted-foreground)); margin: 0 0 calc(24px * var(--space-scale, 1)); max-width: 44em; }
+
+  .mp-foot { border-top: 1px solid hsl(var(--border)); }
+
+  @media (max-width: 900px) {
+    .mp-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mp-rubric { grid-column: 1 / -1; margin-bottom: calc(12px * var(--space-scale, 1)); }
+    .mp-body, .mp-body-wide { grid-column: 1 / -1; }
+    .mp-rubric-label { position: static; display: flex; gap: calc(12px * var(--space-scale, 1)); align-items: baseline; }
+    .mp-rubric-label span { display: inline; margin-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .mp-columns { column-count: 1; column-rule: 0; }
+    .mp-film { grid-template-columns: 68px minmax(0, 1fr); row-gap: calc(12px * var(--space-scale, 1)); }
+    .mp-film-no, .mp-film-poster { width: 68px; height: 98px; }
+    .mp-film-no span { font-size: 21px; }
+    .mp-film-title { font-size: 21px; }
+    .mp-film-stars { grid-column: 2; }
+    .mp-mast-links { gap: calc(16px * var(--space-scale, 1)); }
+  }
+}
