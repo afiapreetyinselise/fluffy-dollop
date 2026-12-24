@@ -4,3 +4,5 @@
 {"type":"check_verified","check":"MV-01 AC1","by":"ran","how":"studio-check at 390px: 'PASS click \"Want to watch\"'; jsdom on the built bundle: clicking Want to watch scrolled to want-to-watch and set #want-to-watch."}
 {"type":"check_verified","check":"MV-01 AC2","by":"ran","how":"Built CSS has .mv-header{...position:sticky;top:0} and HeaderPart always renders the same four links; jsdom: 'PASS header keeps same links on page'."}
 {"type":"step_done","step":"T01"}
+{"type":"step_started","step":"T02"}
+{"type":"step_done","step":"T02"}
