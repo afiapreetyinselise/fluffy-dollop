@@ -10,3 +10,7 @@
 {"type":"check_verified","check":"MV-02 AC2","by":"ran","how":"jsdom on built bundle: the list slices watchedFilms to the first 12 in order (MAX_LISTED_FILMS = 12); with the 5 starter films 5 cards render."}
 {"type":"step_done","step":"T02"}
 {"type":"step_started","step":"T03"}
+{"type":"check_verified","check":"MV-03 AC1","by":"ran","how":"studio-check /: 'PASS see \"Perfect Days\"', 'PASS count \".mp-film\" = 10'; jsdom: wanted first card shows title, year 2023 and reason line, 5 cards in order, poster only where supplied."}
+{"type":"check_verified","check":"MV-03 AC2","by":"ran","how":"jsdom/node on built bundle and source: WantedList renders wantedFilms.slice(0, MAX_LISTED_FILMS), MAX_LISTED_FILMS = 12, so 15 given films show the first 12 in order."}
+{"type":"step_done","step":"T03"}
+{"type":"step_started","step":"T04"}
