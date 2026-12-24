@@ -1,16 +1,109 @@
-// Ported by Studio from the agreed design .studio/designs/parts/header.html, at the start of a build.
-// Its markup, classes and CSS are the design's: wire real data, translation keys, routes and SDK
-// actions into it and change nothing visual. Studio writes it again only when the design is redrawn;
-// then `git diff` shows what to carry over.
-import type { MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { sectionLinks } from "../../content/films";
 import "./HeaderPart.css";
 
-export function HeaderPart({ onNavigate }: { onNavigate?: (path: string) => void }) {
+export type ThemeChoice = "light" | "dark" | "auto";
+
+type HeaderPartProps = {
+  onNavigate?: (path: string) => void;
+  theme?: ThemeChoice;
+  onThemeChange?: (theme: ThemeChoice) => void;
+};
+
+const THEME_OPTIONS: { value: ThemeChoice; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "auto", label: "Auto" },
+];
+
+function ThemeSwitch({ theme, onThemeChange, className }: { theme: ThemeChoice; onThemeChange?: (theme: ThemeChoice) => void; className?: string }) {
+  return (
+    <div className={`ds-theme-switch${className ? ` ${className}` : ""}`} role="group" aria-label="Colour mode">
+      {THEME_OPTIONS.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={theme === option.value ? "ds-active" : undefined}
+          aria-label={option.label}
+          aria-pressed={theme === option.value}
+          onClick={() => onThemeChange?.(option.value)}
+        >
+          {option.value === "light" ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          ) : null}
+          {option.value === "dark" ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+            </svg>
+          ) : null}
+          {option.value === "auto" ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 4v16" />
+              <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
+            </svg>
+          ) : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function jumpTo(event: MouseEvent, id: string) {
+  event.preventDefault();
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.replaceState(null, "", window.location.pathname + `#${id}`);
+  const details = event.currentTarget.closest("details");
+  if (details) details.open = false;
+}
+
+export function HeaderPart({ onNavigate, theme = "light", onThemeChange }: HeaderPartProps) {
+  const [active, setActive] = useState<string>(sectionLinks[0].id);
+
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let current = "";
+      for (const link of sectionLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= line) current = link.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   const goTo = (path: string) => (event: MouseEvent) => {
     if (!onNavigate) return;
     event.preventDefault();
     onNavigate(path);
   };
+
+  const renderLinks = () =>
+    sectionLinks.map((link) => (
+      <a
+        key={link.id}
+        href={`#${link.id}`}
+        className={active === link.id ? "mv-current" : undefined}
+        onClick={(event) => jumpTo(event, link.id)}
+      >
+        {link.label}
+      </a>
+    ));
+
   return (
     <div className="studio-part-header" data-part-root="header" style={{ display: "contents" }}>
       <header className="mv-header">
@@ -21,36 +114,11 @@ export function HeaderPart({ onNavigate }: { onNavigate?: (path: string) => void
             <span className="mv-rule" aria-hidden="true" />
           </div>
           <nav className="mv-links ds-only-wide" aria-label="Sections of the page">
-            <a href="#" className="mv-current">Watched films</a>
-            {" "}
-            <a href="#">Want to watch</a>
-            {" "}
-            <a href="#">About</a>
-            {" "}
-            <a href="#">Contact</a>
+            {renderLinks()}
           </nav>
           <span className="ds-spacer" />
-          <div className="ds-theme-switch ds-only-wide" role="group" aria-label="Colour mode">
-            <button className="ds-active" aria-label="Light">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-              </svg>
-            </button>
-            <button aria-label="Dark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-              </svg>
-            </button>
-            <button aria-label="Auto">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <circle cx="12" cy="12" r="8" />
-                <path d="M12 4v16" />
-                <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
-              </svg>
-            </button>
-          </div>
-          <a className="ds-btn ds-btn-sm mv-suggest" href="#">Suggest a film</a>
+          <ThemeSwitch theme={theme} onThemeChange={onThemeChange} className="ds-only-wide" />
+          <a className="ds-btn ds-btn-sm mv-suggest" href="#contact" onClick={(event) => jumpTo(event, "contact")}>Suggest a film</a>
           <details className="ds-menu ds-only-narrow">
             <summary className="ds-menu-button" aria-label="Open the menu">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
@@ -58,33 +126,8 @@ export function HeaderPart({ onNavigate }: { onNavigate?: (path: string) => void
               </svg>
             </summary>
             <div className="ds-menu-list">
-              <a href="#">Watched films</a>
-              {" "}
-              <a href="#">Want to watch</a>
-              {" "}
-              <a href="#">About</a>
-              {" "}
-              <a href="#">Contact</a>
-              <div className="ds-theme-switch" role="group" aria-label="Colour mode">
-                <button className="ds-active" aria-label="Light">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-                  </svg>
-                </button>
-                <button aria-label="Dark">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-                  </svg>
-                </button>
-                <button aria-label="Auto">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <circle cx="12" cy="12" r="8" />
-                    <path d="M12 4v16" />
-                    <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
-                  </svg>
-                </button>
-              </div>
+              {renderLinks()}
+              <ThemeSwitch theme={theme} onThemeChange={onThemeChange} />
             </div>
           </details>
         </div>

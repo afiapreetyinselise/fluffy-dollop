@@ -1,0 +1,120 @@
+{
+  "records": {
+    "Film": [
+      {
+        "itemId": "film-1",
+        "title": "The Third Man",
+        "year": "1949",
+        "verdict": "A chase through a wet city, and a friend who was never quite a friend.",
+        "rating": "5.0"
+      },
+      {
+        "itemId": "film-2",
+        "title": "Past Lives",
+        "year": "2023",
+        "verdict": "Quiet, patient, and quietly devastating about the lives we do not lead.",
+        "rating": "4.5"
+      },
+      {
+        "itemId": "film-3",
+        "title": "Chungking Express",
+        "year": "1994",
+        "verdict": "Two lonely nights in Hong Kong, told with neon, pineapples and a very fast song.",
+        "rating": "4.5"
+      },
+      {
+        "itemId": "film-4",
+        "title": "The Grand Budapest Hotel",
+        "year": "2014",
+        "verdict": "A confection built to a perfect symmetry, and then a cold wind through it.",
+        "rating": "4.0"
+      },
+      {
+        "itemId": "film-5",
+        "title": "Rear Window",
+        "year": "1954",
+        "verdict": "A room, a courtyard, a pair of binoculars, and the slow proof that something is wrong.",
+        "rating": "4.5"
+      },
+      {
+        "itemId": "film-6",
+        "title": "Synecdoche, New York",
+        "year": "2008",
+        "verdict": "It goes on, and it should. It goes on.",
+        "rating": "3.5"
+      },
+      {
+        "itemId": "film-7",
+        "title": "Portrait of a Lady on Fire",
+        "year": "2019",
+        "verdict": "A film about looking, and what it costs to be looked at, and the last shot is the whole argument.",
+        "rating": "4.0"
+      }
+    ],
+    "Wanted": [
+      {
+        "itemId": "wanted-1",
+        "title": "Perfect Days",
+        "year": "2023",
+        "reason": "Because a film about a clean, ordinary day might be what this month needs."
+      },
+      {
+        "itemId": "wanted-2",
+        "title": "Tokyo Story",
+        "year": "1953",
+        "reason": "A family film that people keep saying they will see, and then do not."
+      },
+      {
+        "itemId": "wanted-3",
+        "title": "Aftersun",
+        "year": "2022",
+        "reason": "Held back for a night when there is nothing to do the next morning."
+      },
+      {
+        "itemId": "wanted-4",
+        "title": "In the Mood for Love",
+        "year": "2000",
+        "reason": "The other Wong Kar-wai, kept for after Chungking Express sinks in."
+      },
+      {
+        "itemId": "wanted-5",
+        "title": "Once Upon a Time in the West",
+        "year": "1968",
+        "reason": "A long one to save for a Sunday afternoon."
+      },
+      {
+        "itemId": "wanted-6",
+        "title": "The Conversation",
+        "year": "1974",
+        "reason": "Two people have now told me to watch it, in the same week."
+      }
+    ],
+    "About": [
+      {
+        "itemId": "about-1",
+        "body": "I keep this list by hand, in a notebook first and here second. A film goes into Watched films once I have seen it to the end, and it gets a rating and a line the same evening, before the week has softened my opinion of it."
+      },
+      {
+        "itemId": "about-2",
+        "body": "Want to watch is shorter on purpose. A film sits there until someone, or something I read, gives me a reason to move it up. Suggestions are welcome, and the ones that arrive by email get read and answered."
+      }
+    ],
+    "Owner": [
+      {
+        "itemId": "owner-1",
+        "name": "Kept by Eleanor Hartley",
+        "email": "films@eleanorhartley.example"
+      }
+    ]
+  },
+  "me": {},
+  "empty": {
+    "movie-page": {
+      "empty": [
+        "About",
+        "Film",
+        "Wanted"
+      ]
+    }
+  }
+}

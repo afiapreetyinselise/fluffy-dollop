@@ -1,0 +1,13 @@
+# Studio handover
+
+Written by Studio before each build. Read it; don't edit it (it is rewritten every run).
+
+- `brief.md`: what the app is made of (and what that rules out), what it is for, who uses it, what is in and out of scope.
+- `plan.md`, `plan.json`: the plan being built, its steps in order, and which step(s) to build now.
+- `features/<KEY>.md`: one file per feature, its full documentation: what it is, who can use it,
+  where it lives, how it works, rules, the exact words people see, what it keeps, what it doesn't
+  do, and its acceptance checks.
+- `look.json`: the look to apply: style family, its principles and component notes, fonts, palette, notes, tokens.
+- `direction.html` (when present): the drawing of the direction the owner chose (before the first version, or later). The
+  build follows its structure, density, type and imagery; the designs and the plan's words win over its words.
+- `progress.jsonl`: where you report progress, one JSON object per line (see the build message).

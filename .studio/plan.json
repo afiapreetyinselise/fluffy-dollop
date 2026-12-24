@@ -1,0 +1,105 @@
+{
+  "plan": 1,
+  "title": "First version",
+  "buildNow": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "steps": [
+    {
+      "key": "T01",
+      "title": "The page, top bar and headline",
+      "covers": [
+        "MV-01"
+      ],
+      "redraws": null,
+      "doneWhen": "MV-01 AC1\u2013AC2 hold",
+      "built": false
+    },
+    {
+      "key": "T02",
+      "title": "The watched films list",
+      "covers": [
+        "MV-02"
+      ],
+      "redraws": null,
+      "doneWhen": "MV-02 AC1\u2013AC2 hold",
+      "built": false
+    },
+    {
+      "key": "T03",
+      "title": "The want to watch list",
+      "covers": [
+        "MV-03"
+      ],
+      "redraws": null,
+      "doneWhen": "MV-03 AC1\u2013AC2 hold",
+      "built": false
+    },
+    {
+      "key": "T04",
+      "title": "About section and the suggestion form",
+      "covers": [
+        "MV-04",
+        "MV-05"
+      ],
+      "redraws": null,
+      "doneWhen": "MV-04 AC1\u2013AC2 and MV-05 AC1\u2013AC2 hold",
+      "built": false
+    }
+  ],
+  "features": [
+    {
+      "key": "MV-01",
+      "name": "The page and its top bar",
+      "area": "The movie page",
+      "change": "add",
+      "checks": [
+        "MV-01 AC1",
+        "MV-01 AC2"
+      ]
+    },
+    {
+      "key": "MV-02",
+      "name": "Watched films",
+      "area": "The movie page",
+      "change": "add",
+      "checks": [
+        "MV-02 AC1",
+        "MV-02 AC2"
+      ]
+    },
+    {
+      "key": "MV-03",
+      "name": "Want to watch",
+      "area": "The movie page",
+      "change": "add",
+      "checks": [
+        "MV-03 AC1",
+        "MV-03 AC2"
+      ]
+    },
+    {
+      "key": "MV-04",
+      "name": "About the list",
+      "area": "The movie page",
+      "change": "add",
+      "checks": [
+        "MV-04 AC1",
+        "MV-04 AC2"
+      ]
+    },
+    {
+      "key": "MV-05",
+      "name": "Contact and suggestions",
+      "area": "The movie page",
+      "change": "add",
+      "checks": [
+        "MV-05 AC1",
+        "MV-05 AC2"
+      ]
+    }
+  ]
+}

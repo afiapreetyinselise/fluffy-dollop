@@ -1,0 +1,6 @@
+{"type":"step_started","step":"T01"}
+{"type":"assumption","feature":"MV-01","text":"The owner's email is the design's sample placeholder; the owner's real address is still needed. The site keeps the design's value until they supply one."}
+{"type":"needs_you","step":"T01","question":"Which email address should film suggestions go to?","options":["Reply with your email address","Use the one already on the page"],"chose":"Use the one already on the page","why":"Only the owner knows the address suggestions should reach."}
+{"type":"check_verified","check":"MV-01 AC1","by":"ran","how":"studio-check at 390px: 'PASS click \"Want to watch\"'; jsdom on the built bundle: clicking Want to watch scrolled to want-to-watch and set #want-to-watch."}
+{"type":"check_verified","check":"MV-01 AC2","by":"ran","how":"Built CSS has .mv-header{...position:sticky;top:0} and HeaderPart always renders the same four links; jsdom: 'PASS header keeps same links on page'."}
+{"type":"step_done","step":"T01"}

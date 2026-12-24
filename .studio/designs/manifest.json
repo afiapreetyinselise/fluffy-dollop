@@ -1,0 +1,67 @@
+{
+  "plan": 1,
+  "screens": [
+    {
+      "key": "movie-page",
+      "name": "The movie page",
+      "route": "/",
+      "purpose": "Signed-out single page: masthead and top section with the headline and intro line, then Watched films, Want to watch, About and Contact and suggestions, all reached from links that jump to each sectio",
+      "features": [
+        "MV-01",
+        "MV-02",
+        "MV-03",
+        "MV-04",
+        "MV-05"
+      ],
+      "parts": [
+        "footer",
+        "header"
+      ],
+      "links": [],
+      "file": "screens/movie-page.html",
+      "changedByThisPlan": true,
+      "situations": [
+        {
+          "name": "error",
+          "replaces": "nothing: it shows where it is drawn, on top of the screen as it is"
+        },
+        {
+          "name": "done",
+          "replaces": "nothing: it shows where it is drawn, on top of the screen as it is"
+        },
+        {
+          "name": "mail-app",
+          "replaces": "nothing: it shows where it is drawn, on top of the screen as it is"
+        },
+        {
+          "name": "empty",
+          "replaces": "the element with data-eid=\u0022content\u0022"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "key": "header",
+      "name": "Top bar",
+      "route": "",
+      "purpose": "Centred masthead with the name of the list in the serif, a double rule under it, text links that jump to each section on the page, the one Suggest a film style button on the right, and the colour-mode",
+      "features": [],
+      "parts": [],
+      "links": [],
+      "file": "parts/header.html",
+      "changedByThisPlan": true
+    },
+    {
+      "key": "footer",
+      "name": "Footer",
+      "route": "",
+      "purpose": "Name of whoever keeps the list, a link back to the Contact section and the colour-mode switch on small screens",
+      "features": [],
+      "parts": [],
+      "links": [],
+      "file": "parts/footer.html",
+      "changedByThisPlan": true
+    }
+  ]
+}

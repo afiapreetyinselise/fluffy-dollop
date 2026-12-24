@@ -1,0 +1,469 @@
+<style>
+  /* Margin: centred masthead, 12-column text, hanging rubric labels, ruled columns. */
+  .mp-header { background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
+  .mp-mast { display: grid; gap: calc(12px * var(--space-scale, 1)); padding-top: calc(40px * var(--space-scale, 1)); padding-bottom: calc(12px * var(--space-scale, 1)); text-align: center; justify-items: center; }
+  .mp-mast-name { font-family: var(--font-heading); font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; color: hsl(var(--foreground)); text-decoration: none; }
+  .mp-mast-sub { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+  .mp-mast-links { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(24px * var(--space-scale, 1)); padding-top: calc(12px * var(--space-scale, 1)); }
+  .mp-mast-links a { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--muted-foreground)); text-decoration: none; border-bottom: 1px solid transparent; padding: 12px 0 10px; min-height: 40px; display: inline-flex; align-items: center; }
+  .mp-mast-links a:hover, .mp-mast-links a:focus-visible { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--primary)); }
+  .mp-rule-double { height: calc(4px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--foreground)); border-bottom: 1px solid hsl(var(--foreground)); margin-bottom: calc(12px * var(--space-scale, 1)); }
+  .mp-mast-tools { display: flex; align-items: center; gap: calc(12px * var(--space-scale, 1)); }
+
+  .mp-sheet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: calc(24px * var(--space-scale, 1)); }
+  .mp-rubric { grid-column: 1 / span 2; }
+  .mp-body { grid-column: 4 / span 8; }
+  .mp-body-wide { grid-column: 4 / -1; }
+  .mp-rubric-label { position: sticky; top: calc(104px * var(--space-scale, 1)); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--primary-text)); font-variant-numeric: tabular-nums; }
+  .mp-rubric-label span { display: block; color: hsl(var(--muted-foreground)); margin-top: calc(4px * var(--space-scale, 1)); letter-spacing: 0.12em; }
+
+  .mp-top { padding-top: calc(56px * var(--space-scale, 1)); padding-bottom: calc(48px * var(--space-scale, 1)); }
+  .mp-kicker { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--muted-foreground)); margin-bottom: calc(16px * var(--space-scale, 1)); }
+  .mp-standfirst { font-family: var(--font-heading); font-size: clamp(30px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; color: hsl(var(--foreground)); margin: 0; text-wrap: balance; }
+  .mp-intro { font-size: 18px; line-height: 1.6; color: hsl(var(--muted-foreground)); margin: calc(24px * var(--space-scale, 1)) 0 0; max-width: 34em; }
+
+  .mp-section { border-top: 1px solid hsl(var(--border)); padding-top: calc(32px * var(--space-scale, 1)); padding-bottom: calc(56px * var(--space-scale, 1)); scroll-margin-top: calc(96px * var(--space-scale, 1)); }
+  .mp-section-title { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 calc(8px * var(--space-scale, 1)); }
+  .mp-section-note { font-size: 17px; line-height: 1.6; color: hsl(var(--muted-foreground)); max-width: 42em; margin: 0; }
+
+  /* Two columns split by a hairline, 18px serif at 1.6. */
+  .mp-columns { column-count: 2; column-gap: calc(48px * var(--space-scale, 1)); column-rule: 1px solid hsl(var(--border)); margin-top: calc(24px * var(--space-scale, 1)); }
+  .mp-columns p { font-size: 18px; line-height: 1.6; margin: 0 0 calc(16px * var(--space-scale, 1)); break-inside: avoid; }
+  .mp-columns p:last-child { margin-bottom: 0; }
+  .mp-columns p:first-child::first-letter { float: left; font-family: var(--font-heading); font-size: 4.1em; line-height: 0.82; padding-right: calc(8px * var(--space-scale, 1)); padding-top: calc(4px * var(--space-scale, 1)); color: hsl(var(--primary-text)); font-weight: 600; }
+
+  /* Film entries: hairline between entries, poster plate beside. */
+  .mp-films { margin-top: calc(24px * var(--space-scale, 1)); }
+  .mp-film { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: calc(24px * var(--space-scale, 1)); align-items: start; padding: calc(24px * var(--space-scale, 1)) 0; border-top: 1px solid hsl(var(--border)); }
+  .mp-film:first-child { border-top: 0; padding-top: calc(8px * var(--space-scale, 1)); }
+  .mp-film-no { width: 92px; height: 132px; border: 1px solid hsl(var(--border)); display: flex; align-items: center; justify-content: center; background: hsl(var(--muted)); }
+  .mp-film-no span { font-family: var(--font-heading); font-size: 26px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+  .mp-film-poster { width: 92px; height: 132px; display: block; object-fit: cover; border: 1px solid hsl(var(--border)); }
+  .mp-film-title { font-family: var(--font-heading); font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 calc(4px * var(--space-scale, 1)); font-style: italic; }
+  .mp-film-year { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+  .mp-film-verdict { font-size: 18px; line-height: 1.6; margin: calc(12px * var(--space-scale, 1)) 0 0; }
+  .mp-film-reason { font-size: 18px; line-height: 1.6; margin: calc(12px * var(--space-scale, 1)) 0 0; color: hsl(var(--foreground)); }
+  .mp-film-stars { display: inline-flex; align-items: center; gap: calc(4px * var(--space-scale, 1)); white-space: nowrap; padding-top: calc(4px * var(--space-scale, 1)); }
+  .mp-star { width: 16px; height: 16px; display: inline-block; color: hsl(var(--primary-text)); }
+  .mp-star-empty { color: hsl(var(--border)); }
+  .mp-film-score { font-size: 13px; letter-spacing: 0.08em; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; margin-left: calc(8px * var(--space-scale, 1)); }
+
+  .mp-about-name { font-family: var(--font-heading); font-style: italic; font-size: 22px; margin: calc(24px * var(--space-scale, 1)) 0 calc(16px * var(--space-scale, 1)); }
+  .mp-button-row { display: flex; align-items: center; gap: calc(24px * var(--space-scale, 1)); margin-top: calc(24px * var(--space-scale, 1)); flex-wrap: wrap; }
+
+  .mp-contact-address { font-family: var(--font-heading); font-size: clamp(21px, 2.4vw, 27px); border-bottom: 1px solid hsl(var(--primary-text)); padding-bottom: calc(4px * var(--space-scale, 1)); color: hsl(var(--foreground)); word-break: break-word; }
+  .mp-contact-row { display: flex; align-items: center; gap: calc(16px * var(--space-scale, 1)); flex-wrap: wrap; }
+  .mp-form-wrap { margin-top: calc(32px * var(--space-scale, 1)); padding-top: calc(24px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--border)); }
+  .mp-form-note { font-size: 15px; line-height: 1.6; color: hsl(var(--muted-foreground)); margin: 0 0 calc(24px * var(--space-scale, 1)); max-width: 44em; }
+
+  .mp-foot { border-top: 1px solid hsl(var(--border)); }
+
+  @media (max-width: 900px) {
+    .mp-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mp-rubric { grid-column: 1 / -1; margin-bottom: calc(12px * var(--space-scale, 1)); }
+    .mp-body, .mp-body-wide { grid-column: 1 / -1; }
+    .mp-rubric-label { position: static; display: flex; gap: calc(12px * var(--space-scale, 1)); align-items: baseline; }
+    .mp-rubric-label span { display: inline; margin-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .mp-columns { column-count: 1; column-rule: 0; }
+    .mp-film { grid-template-columns: 68px minmax(0, 1fr); row-gap: calc(12px * var(--space-scale, 1)); }
+    .mp-film-no, .mp-film-poster { width: 68px; height: 98px; }
+    .mp-film-no span { font-size: 21px; }
+    .mp-film-title { font-size: 21px; }
+    .mp-film-stars { grid-column: 2; }
+    .mp-mast-links { gap: calc(16px * var(--space-scale, 1)); }
+  }
+</style><main data-screen="movie-page" data-eid="e1">
+
+  <div data-part="header" data-eid="e2"></div>
+
+  <div data-eid="content">
+
+    <!-- Top section -->
+    <section class="ds-band mp-top" id="top" data-eid="e3">
+      <div class="ds-page" data-eid="e4">
+        <div class="mp-sheet" data-eid="e5">
+          <div class="mp-rubric" data-eid="e6"><span class="mp-rubric-label" data-eid="e7">Films<span data-eid="e8">Kept by hand</span></span></div>
+          <div class="mp-body" data-eid="e9">
+            <p class="mp-kicker" data-eid="e10">What I have watched, and what comes next</p>
+            <h1 class="ds-h1 mp-standfirst" data-eid="e11">Films I have seen, with a verdict and a rating for each.</h1>
+            <p class="mp-intro" data-eid="e12">A working list, kept by one person and rewritten when a film earns its place. Read it to pick something for tonight, or send in a film you think belongs here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watched films -->
+    <section class="mp-section" id="watched" data-eid="e13">
+      <div class="ds-page" data-eid="e14">
+        <div class="mp-sheet" data-eid="e15">
+          <div class="mp-rubric" data-eid="e16"><span class="mp-rubric-label" data-eid="e17">Section 01<span data-eid="e18">Watched films</span></span></div>
+          <div class="mp-body-wide" data-eid="e19">
+            <h2 class="mp-section-title" data-eid="e20">Watched films</h2>
+            <p class="mp-section-note" data-eid="e21">Films I have seen, in the order I would put them to you, each with a rating out of five and a line on why.</p>
+
+            <div class="mp-films" data-eid="watched-list">
+              <article class="mp-film" data-eid="e22">
+                <div class="ds-img mp-film-poster" data-sample="Film#1.poster" data-eid="e23"></div>
+                <div data-eid="e24">
+                  <h3 class="mp-film-title" data-sample="Film#1.title" data-eid="e25">The Third Man</h3>
+                  <div class="mp-film-year" data-sample="Film#1.year" data-eid="e26">1949</div>
+                  <p class="mp-film-verdict" data-sample="Film#1.verdict" data-eid="e27">A chase through a wet city, and a friend who was never quite a friend.</p>
+                </div>
+                <div class="mp-film-stars" title="5 out of 5" data-eid="e28">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#1.rating" data-eid="e29">5.0</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e30">
+                <div class="mp-film-no" data-eid="e31"><span data-sample data-eid="e32">02</span></div>
+                <div data-eid="e33">
+                  <h3 class="mp-film-title" data-sample="Film#2.title" data-eid="e34">Past Lives</h3>
+                  <div class="mp-film-year" data-sample="Film#2.year" data-eid="e35">2023</div>
+                  <p class="mp-film-verdict" data-sample="Film#2.verdict" data-eid="e36">Quiet, patient, and quietly devastating about the lives we do not lead.</p>
+                </div>
+                <div class="mp-film-stars" title="4.5 out of 5" data-eid="e37">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#2.rating" data-eid="e38">4.5</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e39">
+                <div class="ds-img mp-film-poster" data-sample="Film#3.poster" data-eid="e40"></div>
+                <div data-eid="e41">
+                  <h3 class="mp-film-title" data-sample="Film#3.title" data-eid="e42">Chungking Express</h3>
+                  <div class="mp-film-year" data-sample="Film#3.year" data-eid="e43">1994</div>
+                  <p class="mp-film-verdict" data-sample="Film#3.verdict" data-eid="e44">Two lonely nights in Hong Kong, told with neon, pineapples and a very fast song.</p>
+                </div>
+                <div class="mp-film-stars" title="4.5 out of 5" data-eid="e45">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#3.rating" data-eid="e46">4.5</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e47">
+                <div class="mp-film-no" data-eid="e48"><span data-sample data-eid="e49">04</span></div>
+                <div data-eid="e50">
+                  <h3 class="mp-film-title" data-sample="Film#4.title" data-eid="e51">The Grand Budapest Hotel</h3>
+                  <div class="mp-film-year" data-sample="Film#4.year" data-eid="e52">2014</div>
+                  <p class="mp-film-verdict" data-sample="Film#4.verdict" data-eid="e53">A confection built to a perfect symmetry, and then a cold wind through it.</p>
+                </div>
+                <div class="mp-film-stars" title="4 out of 5" data-eid="e54">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star mp-star-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#4.rating" data-eid="e55">4.0</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e56">
+                <div class="ds-img mp-film-poster" data-sample="Film#5.poster" data-eid="e57"></div>
+                <div data-eid="e58">
+                  <h3 class="mp-film-title" data-sample="Film#5.title" data-eid="e59">Rear Window</h3>
+                  <div class="mp-film-year" data-sample="Film#5.year" data-eid="e60">1954</div>
+                  <p class="mp-film-verdict" data-sample="Film#5.verdict" data-eid="e61">A room, a courtyard, a pair of binoculars, and the slow proof that something is wrong.</p>
+                </div>
+                <div class="mp-film-stars" title="4.5 out of 5" data-eid="e62">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#5.rating" data-eid="e63">4.5</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e64">
+                <div class="mp-film-no" data-eid="e65"><span data-sample data-eid="e66">06</span></div>
+                <div data-eid="e67">
+                  <h3 class="mp-film-title" data-sample="Film#6.title" data-eid="e68">Synecdoche, New York</h3>
+                  <div class="mp-film-year" data-sample="Film#6.year" data-eid="e69">2008</div>
+                  <p class="mp-film-verdict" data-sample="Film#6.verdict" data-eid="e70">It goes on, and it should. It goes on.</p>
+                </div>
+                <div class="mp-film-stars" title="3.5 out of 5" data-eid="e71">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star mp-star-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#6.rating" data-eid="e72">3.5</span>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e73">
+                <div class="ds-img mp-film-poster" data-sample="Film#7.poster" data-eid="e74"></div>
+                <div data-eid="e75">
+                  <h3 class="mp-film-title" data-sample="Film#7.title" data-eid="e76">Portrait of a Lady on Fire</h3>
+                  <div class="mp-film-year" data-sample="Film#7.year" data-eid="e77">2019</div>
+                  <p class="mp-film-verdict" data-sample="Film#7.verdict" data-eid="e78">A film about looking, and what it costs to be looked at, and the last shot is the whole argument.</p>
+                </div>
+                <div class="mp-film-stars" title="4 out of 5" data-eid="e79">
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <svg class="mp-star mp-star-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>
+                  <span class="mp-film-score" data-sample="Film#7.rating" data-eid="e80">4.0</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Want to watch -->
+    <section class="mp-section" id="want-to-watch" data-eid="e81">
+      <div class="ds-page" data-eid="e82">
+        <div class="mp-sheet" data-eid="e83">
+          <div class="mp-rubric" data-eid="e84"><span class="mp-rubric-label" data-eid="e85">Section 02<span data-eid="e86">Want to watch</span></span></div>
+          <div class="mp-body-wide" data-eid="e87">
+            <h2 class="mp-section-title" data-eid="e88">Want to watch</h2>
+            <p class="mp-section-note" data-eid="e89">Films lined up next, in the order they will probably be watched, each with a line on why it is here.</p>
+
+            <div class="mp-films" data-eid="want-list">
+              <article class="mp-film" data-eid="e90">
+                <div class="ds-img mp-film-poster" data-sample="Wanted#1.poster" data-eid="e91"></div>
+                <div data-eid="e92">
+                  <h3 class="mp-film-title" data-sample="Wanted#1.title" data-eid="e93">Perfect Days</h3>
+                  <div class="mp-film-year" data-sample="Wanted#1.year" data-eid="e94">2023</div>
+                  <p class="mp-film-reason" data-sample="Wanted#1.reason" data-eid="e95">Because a film about a clean, ordinary day might be what this month needs.</p>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e96">
+                <div class="mp-film-no" data-eid="e97"><span data-sample data-eid="e98">02</span></div>
+                <div data-eid="e99">
+                  <h3 class="mp-film-title" data-sample="Wanted#2.title" data-eid="e100">Tokyo Story</h3>
+                  <div class="mp-film-year" data-sample="Wanted#2.year" data-eid="e101">1953</div>
+                  <p class="mp-film-reason" data-sample="Wanted#2.reason" data-eid="e102">A family film that people keep saying they will see, and then do not.</p>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e103">
+                <div class="ds-img mp-film-poster" data-sample="Wanted#3.poster" data-eid="e104"></div>
+                <div data-eid="e105">
+                  <h3 class="mp-film-title" data-sample="Wanted#3.title" data-eid="e106">Aftersun</h3>
+                  <div class="mp-film-year" data-sample="Wanted#3.year" data-eid="e107">2022</div>
+                  <p class="mp-film-reason" data-sample="Wanted#3.reason" data-eid="e108">Held back for a night when there is nothing to do the next morning.</p>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e109">
+                <div class="mp-film-no" data-eid="e110"><span data-sample data-eid="e111">04</span></div>
+                <div data-eid="e112">
+                  <h3 class="mp-film-title" data-sample="Wanted#4.title" data-eid="e113">In the Mood for Love</h3>
+                  <div class="mp-film-year" data-sample="Wanted#4.year" data-eid="e114">2000</div>
+                  <p class="mp-film-reason" data-sample="Wanted#4.reason" data-eid="e115">The other Wong Kar-wai, kept for after Chungking Express sinks in.</p>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e116">
+                <div class="ds-img mp-film-poster" data-sample="Wanted#5.poster" data-eid="e117"></div>
+                <div data-eid="e118">
+                  <h3 class="mp-film-title" data-sample="Wanted#5.title" data-eid="e119">Once Upon a Time in the West</h3>
+                  <div class="mp-film-year" data-sample="Wanted#5.year" data-eid="e120">1968</div>
+                  <p class="mp-film-reason" data-sample="Wanted#5.reason" data-eid="e121">A long one to save for a Sunday afternoon.</p>
+                </div>
+              </article>
+
+              <article class="mp-film" data-eid="e122">
+                <div class="mp-film-no" data-eid="e123"><span data-sample data-eid="e124">06</span></div>
+                <div data-eid="e125">
+                  <h3 class="mp-film-title" data-sample="Wanted#6.title" data-eid="e126">The Conversation</h3>
+                  <div class="mp-film-year" data-sample="Wanted#6.year" data-eid="e127">1974</div>
+                  <p class="mp-film-reason" data-sample="Wanted#6.reason" data-eid="e128">Two people have now told me to watch it, in the same week.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="mp-section" id="about" data-eid="e129">
+      <div class="ds-page" data-eid="e130">
+        <div class="mp-sheet" data-eid="e131">
+          <div class="mp-rubric" data-eid="e132"><span class="mp-rubric-label" data-eid="e133">Section 03<span data-eid="e134">About</span></span></div>
+          <div class="mp-body-wide" data-eid="e135">
+            <h2 class="mp-section-title" data-eid="e136">About</h2>
+            <p class="mp-section-note" data-eid="e137">Who keeps the list and how films get on it.</p>
+
+            <div class="mp-columns" data-eid="e138">
+              <p data-sample="About#1.body" data-eid="e139">I keep this list by hand, in a notebook first and here second. A film goes into Watched films once I have seen it to the end, and it gets a rating and a line the same evening, before the week has softened my opinion of it.</p>
+              <p data-sample="About#2.body" data-eid="e140">Want to watch is shorter on purpose. A film sits there until someone, or something I read, gives me a reason to move it up. Suggestions are welcome, and the ones that arrive by email get read and answered.</p>
+            </div>
+
+            <p class="mp-about-name" data-sample="Owner.name" data-eid="e141">Kept by Eleanor Hartley</p>
+
+            <div class="mp-button-row" data-eid="e142">
+              <a class="ds-btn" href="#" data-eid="e143">Suggest a film</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact and suggestions -->
+    <section class="mp-section" id="contact" data-eid="e144">
+      <div class="ds-page" data-eid="e145">
+        <div class="mp-sheet" data-eid="e146">
+          <div class="mp-rubric" data-eid="e147"><span class="mp-rubric-label" data-eid="e148">Section 04<span data-eid="e149">Contact</span></span></div>
+          <div class="mp-body" data-eid="e150">
+            <h2 class="mp-section-title" data-eid="e151">Contact and suggestions</h2>
+            <p class="mp-section-note" data-eid="e152">Send in a film you think belongs on the list. The form below opens your own mail app with the message ready to send.</p>
+
+            <div class="mp-contact-row" style="margin-top: calc(24px * var(--space-scale, 1))" data-eid="e153">
+              <span class="mp-contact-address" data-sample="Owner.email" data-eid="e154">films@eleanorhartley.example</span>
+              <button class="ds-btn ds-btn-secondary ds-btn-sm" type="button" data-eid="e155">Copy address</button>
+            </div>
+
+            <div class="mp-form-wrap" data-eid="e156">
+              <p class="mp-form-note" data-eid="e157">Nothing typed here is stored on the site. Your name, the film and a short message are needed; your email is optional, so that a reply can reach you.</p>
+
+              <section data-state="error" data-over hidden data-eid="e158">
+                <div class="ds-notice ds-notice-danger" role="alert" data-eid="e159">Add your name, the film and a short message.</div>
+              </section>
+
+              <section data-state="done" data-over hidden data-eid="e160">
+                <div class="ds-notice ds-notice-success" role="status" data-eid="e161">Your mail app should be open now. Send the message from there.</div>
+              </section>
+
+              <section data-state="mail-app" data-over hidden data-eid="e162">
+                <div class="ds-notice ds-notice-warning" role="status" data-eid="e163">Your mail app did not open. Copy the address and write to it from your email.</div>
+              </section>
+
+              <form class="ds-form" data-eid="e164">
+                <div class="ds-form-row" data-eid="e165">
+                  <div class="ds-field" data-eid="e166">
+                    <label class="ds-label" for="mp-name" data-eid="e167">Your name</label>
+                    <input class="ds-input" id="mp-name" name="name" type="text" maxlength="80" required autocomplete="name" data-eid="e168">
+                  </div>
+                  <div class="ds-field" data-eid="e169">
+                    <label class="ds-label" for="mp-email" data-eid="e170">Your email</label>
+                    <input class="ds-input" id="mp-email" name="email" type="email" maxlength="120" autocomplete="email" data-eid="e171">
+                    <span class="ds-hint" data-eid="e172">Optional. Only used so a reply can reach you.</span>
+                  </div>
+                </div>
+                <div class="ds-field" data-eid="e173">
+                  <label class="ds-label" for="mp-film" data-eid="e174">Film to suggest</label>
+                  <input class="ds-input" id="mp-film" name="film" type="text" maxlength="120" required data-eid="e175">
+                </div>
+                <div class="ds-field" data-eid="e176">
+                  <label class="ds-label" for="mp-message" data-eid="e177">Message</label>
+                  <textarea class="ds-textarea" id="mp-message" name="message" rows="4" maxlength="500" required data-eid="e178"></textarea>
+                  <span class="ds-hint" data-eid="e179">A line or two on why it belongs on the list.</span>
+                </div>
+                <div class="ds-form-actions" data-eid="e180">
+                  <button class="ds-btn" type="submit" data-situation="done" data-eid="e181">Send suggestion</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Situations: whole regions, drawn in full -->
+  <section data-state="empty" data-replaces="content" hidden data-eid="e182">
+    <section class="ds-band mp-top" data-eid="e183">
+      <div class="ds-page" data-eid="e184">
+        <div class="mp-sheet" data-eid="e185">
+          <div class="mp-rubric" data-eid="e186"><span class="mp-rubric-label" data-eid="e187">Films<span data-eid="e188">Kept by hand</span></span></div>
+          <div class="mp-body" data-eid="e189">
+            <p class="mp-kicker" data-eid="e190">What I have watched, and what comes next</p>
+            <h1 class="ds-h1 mp-standfirst" data-eid="e191">Films I have seen, with a verdict and a rating for each.</h1>
+            <p class="mp-intro" data-eid="e192">A working list, kept by one person and rewritten when a film earns its place. Read it to pick something for tonight, or send in a film you think belongs here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section" id="watched-empty" data-eid="e193">
+      <div class="ds-page" data-eid="e194">
+        <div class="mp-sheet" data-eid="e195">
+          <div class="mp-rubric" data-eid="e196"><span class="mp-rubric-label" data-eid="e197">Section 01<span data-eid="e198">Watched films</span></span></div>
+          <div class="mp-body-wide" data-eid="e199">
+            <h2 class="mp-section-title" data-eid="e200">Watched films</h2>
+            <div class="ds-empty" style="margin-top: calc(24px * var(--space-scale, 1))" data-eid="e201">
+              <div class="ds-empty-icon" data-eid="e202">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="0"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+              </div>
+              <p class="ds-text" data-eid="e203">Nothing watched yet.</p>
+              <p class="ds-muted" data-eid="e204">The owner keeps this list by hand; ask for the first films to be added.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section" id="want-empty" data-eid="e205">
+      <div class="ds-page" data-eid="e206">
+        <div class="mp-sheet" data-eid="e207">
+          <div class="mp-rubric" data-eid="e208"><span class="mp-rubric-label" data-eid="e209">Section 02<span data-eid="e210">Want to watch</span></span></div>
+          <div class="mp-body-wide" data-eid="e211">
+            <h2 class="mp-section-title" data-eid="e212">Want to watch</h2>
+            <div class="ds-empty" style="margin-top: calc(24px * var(--space-scale, 1))" data-eid="e213">
+              <div class="ds-empty-icon" data-eid="e214">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              </div>
+              <p class="ds-text" data-eid="e215">Nothing lined up yet.</p>
+              <p class="ds-muted" data-eid="e216">Send in a film below and it may be the first one here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section" id="about-empty" data-eid="e217">
+      <div class="ds-page" data-eid="e218">
+        <div class="mp-sheet" data-eid="e219">
+          <div class="mp-rubric" data-eid="e220"><span class="mp-rubric-label" data-eid="e221">Section 03<span data-eid="e222">About</span></span></div>
+          <div class="mp-body-wide" data-eid="e223">
+            <h2 class="mp-section-title" data-eid="e224">About</h2>
+            <p class="ds-text" data-eid="e225">Who keeps the list and how films get on it.</p>
+            <div class="mp-button-row" data-eid="e226">
+              <a class="ds-btn" href="#" data-eid="e227">Suggest a film</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section" id="contact-empty" data-eid="e228">
+      <div class="ds-page" data-eid="e229">
+        <div class="mp-sheet" data-eid="e230">
+          <div class="mp-rubric" data-eid="e231"><span class="mp-rubric-label" data-eid="e232">Section 04<span data-eid="e233">Contact</span></span></div>
+          <div class="mp-body" data-eid="e234">
+            <h2 class="mp-section-title" data-eid="e235">Contact and suggestions</h2>
+            <p class="mp-section-note" data-eid="e236">Send in a film you think belongs on the list. The form below opens your own mail app with the message ready to send.</p>
+            <div class="mp-contact-row" style="margin-top: calc(24px * var(--space-scale, 1))" data-eid="e237">
+              <span class="mp-contact-address" data-sample="Owner.email" data-eid="e238">films@eleanorhartley.example</span>
+              <button class="ds-btn ds-btn-secondary ds-btn-sm" type="button" data-eid="e239">Copy address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div data-part="footer" data-eid="e240"></div>
+</main>
