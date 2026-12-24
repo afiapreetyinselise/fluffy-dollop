@@ -14,3 +14,9 @@
 {"type":"check_verified","check":"MV-03 AC2","by":"ran","how":"jsdom/node on built bundle and source: WantedList renders wantedFilms.slice(0, MAX_LISTED_FILMS), MAX_LISTED_FILMS = 12, so 15 given films show the first 12 in order."}
 {"type":"step_done","step":"T03"}
 {"type":"step_started","step":"T04"}
+{"type":"check_verified","check":"MV-04 AC1","by":"ran","how":"jsdom on built bundle and studio-check: About shows 'Kept by Eleanor Hartley', two paragraphs and a 'Suggest a film' button."}
+{"type":"check_verified","check":"MV-04 AC2","by":"ran","how":"jsdom on built bundle: clicking 'Suggest a film' in About scrolled to the contact section (scrolledTo = contact)."}
+{"type":"check_verified","check":"MV-05 AC1","by":"ran","how":"studio-check filled name, film and message, clicked Send suggestion: opened a mailto to the owner with subject 'Film suggestion: Dune', body with name and message; showed the done notice."}
+{"type":"check_verified","check":"MV-05 AC2","by":"ran","how":"studio-check: clicking Send suggestion with the form empty showed 'Add your name, the film and a short message.'; jsdom confirmed the same."}
+{"type":"assumption","feature":"MV-05","text":"The owner email shown on the page is the design's placeholder, still waiting for the owner's real address. The contact form opens the visitor's mail app and stores nothing."}
+{"type":"step_done","step":"T04"}
