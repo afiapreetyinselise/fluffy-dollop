@@ -209,6 +209,11 @@ function ContactBlock({
             <div className="ds-notice ds-notice-danger" role="alert">Add your name, the film and a short message.</div>
           </section>
         ) : null}
+        {notice === "done" ? (
+          <section data-state="done">
+            <div className="ds-notice ds-notice-success" role="status">Your mail app should be open now. Send the message from there.</div>
+          </section>
+        ) : null}
         <form className="ds-form" onSubmit={handleSubmit} noValidate>
           <div className="ds-form-row">
             <div className="ds-field">
@@ -260,8 +265,8 @@ export function MoviePageScreen({ situation = "normal", onNavigate, theme, onThe
         const subject = `Film suggestion: ${film.trim()}`;
         const body = composeBody(name, email, message);
         const href = `mailto:${owner.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.assign(href);
-        setNotice("done");
+        window.location.href = href;
+        window.setTimeout(() => setNotice("done"), 0);
       },
     [],
   );

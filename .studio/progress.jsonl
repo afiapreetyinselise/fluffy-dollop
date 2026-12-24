@@ -6,3 +6,7 @@
 {"type":"step_done","step":"T01"}
 {"type":"step_started","step":"T02"}
 {"type":"step_done","step":"T02"}
+{"type":"check_verified","check":"MV-02 AC1","by":"ran","how":"studio-check /: 'PASS see \"The Third Man\"', 'PASS has \"#watched .mp-film\"'; jsdom on built bundle: first card shows title, year, stars 5.0 and verdict; poster img only where supplied, number plate otherwise."}
+{"type":"check_verified","check":"MV-02 AC2","by":"ran","how":"jsdom on built bundle: the list slices watchedFilms to the first 12 in order (MAX_LISTED_FILMS = 12); with the 5 starter films 5 cards render."}
+{"type":"step_done","step":"T02"}
+{"type":"step_started","step":"T03"}
