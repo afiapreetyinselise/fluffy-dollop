@@ -21,3 +21,4 @@
 {"type":"assumption","feature":"MV-05","text":"The owner email shown on the page is the design's placeholder, still waiting for the owner's real address. The contact form opens the visitor's mail app and stores nothing."}
 {"type":"step_done","step":"T04"}
 {"type":"check_verified","check":"Final build","by":"ran","how":"npm run build passed and wrote dist/index.html; studio-check / passed all steps with no page errors."}
+{"type":"blocked","why":"The owner chose 'Your own email address' for film suggestions, but the address itself was not provided; the placeholder from the design cannot be replaced with a real address yet."}
