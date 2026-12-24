@@ -57,4 +57,4 @@ One page that shows the films you have watched with a rating and a line on each,
 - [ ] **T03 The want to watch list** — Covers MV-03 (Want to watch). Done when MV-03 AC1–AC2 hold
 - [ ] **T04 About section and the suggestion form** — Covers MV-04 (About the list), MV-05 (Contact and suggestions). Done when MV-04 AC1–AC2 and MV-05 AC1–AC2 hold
 
-This run builds T01, T02, T03, T04, one step at a time: Studio gives you each step when the one before it is done.
+Build now: T01

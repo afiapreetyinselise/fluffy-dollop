@@ -2,10 +2,7 @@
   "plan": 1,
   "title": "First version",
   "buildNow": [
-    "T01",
-    "T02",
-    "T03",
-    "T04"
+    "T01"
   ],
   "steps": [
     {
