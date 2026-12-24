@@ -1,6 +1,1 @@
-{"type":"step_started","step":"T01"}
-{"type":"feature_started","feature":"MV-01"}
-{"type":"deviation","step":"T01","text":"This run builds only T01, so later sections (watched, want to watch, about, contact) were removed from the page; the top bar links point to those section anchors and will resolve as each later step lands."}
-{"type":"check_verified","check":"MV-01 AC1","by":"ran","how":"studio-check at 390 px: menu opens (details[open]), shows Want to watch, Contact and Suggest a film; links call scrollIntoView on their section anchors and close the menu."}
-{"type":"check_verified","check":"MV-01 AC2","by":"ran","how":"Headless Chromium at 390 px with a 3000px spacer: header computed position sticky, top 0 before and after scrolling to 1532 px; same four links in the bar."}
-{"type":"step_done","step":"T01"}
+{"type":"step_started","step":"T02"}

@@ -2,7 +2,7 @@
   "plan": 1,
   "title": "First version",
   "buildNow": [
-    "T01"
+    "T02"
   ],
   "steps": [
     {
@@ -13,7 +13,7 @@
       ],
       "redraws": null,
       "doneWhen": "MV-01 AC1\u2013AC2 hold",
-      "built": false
+      "built": true
     },
     {
       "key": "T02",
@@ -48,16 +48,6 @@
     }
   ],
   "features": [
-    {
-      "key": "MV-01",
-      "name": "The page and its top bar",
-      "area": "The movie page",
-      "change": "add",
-      "checks": [
-        "MV-01 AC1",
-        "MV-01 AC2"
-      ]
-    },
     {
       "key": "MV-02",
       "name": "Watched films",

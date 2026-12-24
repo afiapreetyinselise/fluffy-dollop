@@ -33,8 +33,6 @@ One page that shows the films you have watched with a rating and a line on each,
 - The page is in English.
 
 **What it must do**: each is checked when it is built.
-- MV-01 AC1: When a visitor taps **Want to watch** in the top bar on a phone, the page scrolls to the Want to watch section.
-- MV-01 AC2: When a visitor scrolls down past the top section, the top bar stays at the top of the screen with the same links.
 - MV-02 AC1: When a visitor opens the Watched films section, each film shows its title, year, star rating and verdict, and a poster where the owner supplied one.
 - MV-02 AC2: When the owner has given 14 films for the section, the page lists the first 12 in the owner's order.
 - MV-03 AC1: When a visitor opens the Want to watch section, each film shows its title, year and one line on why it is on the list.
@@ -45,16 +43,15 @@ One page that shows the films you have watched with a rating and a line on each,
 - MV-05 AC2: When a visitor taps **Send suggestion** with **Your name** empty, they see 'Add your name, the film and a short message.'
 
 **What this plan does**
-- Adds MV-01 The page and its top bar
 - Adds MV-02 Watched films
 - Adds MV-03 Want to watch
 - Adds MV-04 About the list
 - Adds MV-05 Contact and suggestions
 
 **Build steps**
-- [ ] **T01 The page, top bar and headline** — Covers MV-01 (The page and its top bar). Done when MV-01 AC1–AC2 hold
+- [x] **T01 The page, top bar and headline** — Covers MV-01 (The page and its top bar). Done when MV-01 AC1–AC2 hold
 - [ ] **T02 The watched films list** — Covers MV-02 (Watched films). Done when MV-02 AC1–AC2 hold
 - [ ] **T03 The want to watch list** — Covers MV-03 (Want to watch). Done when MV-03 AC1–AC2 hold
 - [ ] **T04 About section and the suggestion form** — Covers MV-04 (About the list), MV-05 (Contact and suggestions). Done when MV-04 AC1–AC2 and MV-05 AC1–AC2 hold
 
-Build now: T01
+Build now: T02
